@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id              String           @id @default(cuid())
+  title           String
+  type            String           // "RESUME_KIT" | "INTERVIEW_PREP" | "PLACEMENT_GUIDE"
+  targetRole      String
+  experienceLevel String           // "fresher" | "1-3 years" | "3-6 years"
+  industry        String
+  skills          String
+  language        String           @default("Simple Indian English")
+  notes           String           @default("")
+  brandName       String           @default("CareerPro")
+  accentColor     String           @default("#4f46e5")
+  theme           String           @default("modern")
+  status          String           @default("Draft") // "Draft" | "Needs review" | "Ready"
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  sections        ProjectSection[]
+  versions        ProjectVersion[]
+  sellerAsset     SellerAsset?
+}
+
+model ProjectSection {
+  id              String    @id @default(cuid())
+  projectId       String
+  project         Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  key             String
+  title           String
+  order           Int       @default(0)
+  contentMarkdown String    @default("")
+  contentJson     String?
+  status          String    @default("unverified") // "unverified" | "reviewed"
+  reviewFlags     String?   // JSON array of review issue strings
+  isCode          Boolean   @default(false)
+  codeTested      Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([projectId, order])
+}
+
+model ProjectVersion {
+  id            String   @id @default(cuid())
+  projectId     String
+  project       Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  versionNumber Int
+  snapshotJson  String
+  description   String   @default("")
+  createdAt     DateTime @default(now())
+
+  @@index([projectId, versionNumber])
+}
+
+model SellerAsset {
+  id           String   @id @default(cuid())
+  projectId    String   @unique
+  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  titleOptions String   // JSON array of 3 titles
+  description  String
+  whatIncluded String
+  whoFor       String
+  whoNotFor    String
+  faq          String   // JSON array of { question, answer }
+  priceMin     Int      @default(299)
+  priceMax     Int      @default(999)
+  promoPosts   String   // JSON array of 3 posts
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

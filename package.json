@@ -1,0 +1,50 @@
+{
+  "name": "kitforge",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3000",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "linkedin:post": "node scripts/post-to-linkedin.js",
+    "linkedin:post:dry": "node scripts/post-to-linkedin.js --dry-run",
+    "linkedin:post:companies": "node scripts/post-to-linkedin.js --company-pages-only",
+    "linkedin:post:companies:headless": "node scripts/post-to-linkedin.js --company-pages-only --headless",
+    "linkedin:post:companies:dry": "node scripts/post-to-linkedin.js --company-pages-only --dry-run",
+    "linkedin:post:companies:headed": "node scripts/post-to-linkedin.js --company-pages-only --headed",
+    "linkedin:login": "node scripts/linkedin-login.js",
+    "pdf:generate": "npx tsx src/scripts/generate_30lpa_frontend_master_pdf.ts",
+    "topmate:images": "npx tsx scripts/generate-topmate-images.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^2.32.0",
+    "@prisma/client": "^5.22.0",
+    "archiver": "^8.0.0",
+    "clsx": "^2.1.1",
+    "docx": "^9.16.1",
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.82.0",
+    "next": "14.2.18",
+    "playwright": "^1.65.1",
+    "react": "^18",
+    "react-dom": "^18",
+    "tailwind-merge": "^3.7.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/archiver": "^8.0.0",
+    "@types/jszip": "^3.4.0",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.18",
+    "postcss": "^8",
+    "prisma": "^5.22.0",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

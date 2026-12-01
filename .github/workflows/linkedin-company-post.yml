@@ -1,0 +1,41 @@
+name: LinkedIn Company Pages Auto-Poster
+
+on:
+  schedule:
+    # Runs every hour at minute 0 (UTC)
+    - cron: '0 * * * *'
+  workflow_dispatch: {} # Allows manual triggering from the GitHub Actions tab
+
+concurrency:
+  group: linkedin-company-post
+  cancel-in-progress: true
+
+jobs:
+  post-to-company-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium & system dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Post to LinkedIn Company Pages (Headless)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LINKEDIN_AUTH_JSON: ${{ secrets.LINKEDIN_AUTH_JSON }}
+          TOPMATE_URL: ${{ vars.TOPMATE_URL || 'https://topmate.io/harshal_gavali/2431205' }}
+        run: npm run linkedin:post:companies:headless
