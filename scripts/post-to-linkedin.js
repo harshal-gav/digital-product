@@ -184,11 +184,12 @@ TODAY'S ANGLE:
 ---
 WINNING POST BLUEPRINT (FOLLOW EVERY STEP STRICTLY):
 
-1. THE FIRST LINE (MANDATORY CATCHY HOOK):
-- Must be a single scroll-stopping sentence or question highlighting cracking frontend engineer interviews at top product companies (Swiggy, Razorpay, Uber, Google, Zepto, CRED, Atlassian).
+1. THE FIRST LINE (MANDATORY CATCHY HOOK) & TOP LINK:
+- First line: Must be a single scroll-stopping sentence or question highlighting cracking frontend engineer interviews at top product companies (Swiggy, Razorpay, Uber, Google, Zepto, CRED, Atlassian).
 - Include multiple vibrant emojis (e.g., 🚀💻🔥, ⚡💎🎯, or 🛑📘✨).
-- Absolutely NO URLs or links in the first line or anywhere in the intro.
-- Examples:
+- Immediately after the first line (at the top, so readers see it without expanding "See more"), include the Topmate product link:
+  📥 Grab the Frontend Interview Master Kit here: ${TOPMATE_URL}
+- Examples for the first line:
   "Cracking any frontend engineer interview at top tech firms is not about grinding LeetCode - it is about architectural depth! 🚀💻🔥"
   "Why do 90% of frontend candidates fail the Machine Coding and System Design rounds at top product companies? ⚡💎🎯"
 
@@ -244,7 +245,8 @@ TODAY'S ANGLE:
 
 ---
 CRITICAL POST STRUCTURE:
-1. THE FIRST LINE: Catchy hook on cracking frontend engineer interviews at top product firms with vibrant emojis (e.g., 🚀💻🔥 or ⚡💎🎯). NO URLs at top.
+1. THE FIRST LINE & TOP LINK: Catchy hook on cracking frontend engineer interviews at top product firms with vibrant emojis (e.g., 🚀💻🔥 or ⚡💎🎯), immediately followed on the next block by the Topmate link:
+   📥 Grab the Frontend Interview Master Kit here: ${TOPMATE_URL}
 2. THE ARCHITECTURAL GAP: Explain that cracking top interviews requires V8 runtime internals, React Fiber double buffering, and System Design windowing - not just basic syntax.
 3. VALUE PILLARS (WITH EMOJIS):
 - ⚡ V8 & RUNTIME INTERNALS: Event Loop, GC Cheney scavenge, and handwritten polyfills! 💻✨
@@ -353,7 +355,7 @@ function enforceAllowedLinks(text) {
   cleaned = cleaned.replace(/https?:\/\/[^\s\n]*/gi, '');
 
   // 2. Remove any variations of link CTA header lines preceding URLs to prevent duplicate headers
-  cleaned = cleaned.replace(/^(📥|🔍|👉|⚡|🚀|🔗|\*|-)?\s*(download the complete.*master kit.*|download the complete 30 lpa frontend master kit on topmate|download the complete frontend master kit on topmate|get the guide on topmate|get it on topmate|buy on topmate|download on topmate|explore active roles|upgrade to pro access here):?\s*$/gim, '');
+  cleaned = cleaned.replace(/^(📥|🔍|👉|⚡|🚀|🔗|\*|-)?\s*(grab the frontend.*master kit.*|get the frontend.*master kit.*|download the complete.*master kit.*|download the complete 30 lpa frontend master kit on topmate|download the complete frontend master kit on topmate|get the guide on topmate|get it on topmate|buy on topmate|download on topmate|explore active roles|upgrade to pro access here):?\s*$/gim, '');
 
   // 3. Separate hashtags from post content
   const rawLines = cleaned.split('\n');
@@ -389,18 +391,14 @@ function enforceAllowedLinks(text) {
     nonHashLines.push(FALLBACK_HOOKS[Math.floor(Math.random() * FALLBACK_HOOKS.length)]);
   }
 
-  // 5. Group body lines with clean spacing
-  let bodyText = '';
-  for (let i = 0; i < nonHashLines.length; i++) {
-    const curr = nonHashLines[i];
-    if (i === 0) {
-      bodyText += curr;
-    } else {
-      bodyText += '\n\n' + curr;
-    }
-  }
+  // 5. Place hook, top direct link, and remaining body paragraphs
+  const hookLine = nonHashLines[0];
+  const topLinkBlock = `📥 Grab the Frontend Interview Master Kit here: ${TOPMATE_URL}`;
+  const remainingLines = nonHashLines.slice(1);
+  const bodySections = [hookLine, topLinkBlock, ...remainingLines].filter(Boolean);
+  const bodyText = bodySections.join('\n\n');
 
-  // 6. Action links block formatted with high-converting emojis
+  // 6. Action links block at bottom formatted with high-converting emojis
   const linksBlock = `📥 Download the Complete Frontend Master Kit on Topmate:\n${TOPMATE_URL}`;
 
   // 7. Combine extracted hashtags with top-performing defaults, keeping 8 unique tags
