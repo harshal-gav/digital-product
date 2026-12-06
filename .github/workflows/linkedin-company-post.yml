@@ -2,8 +2,8 @@ name: LinkedIn Company Pages Auto-Poster
 
 on:
   schedule:
-    # Runs every hour at minute 0 (UTC)
-    - cron: '0 * * * *'
+    # Runs 6 times a day (every 4 hours at 00:00, 04:00, 08:00, 12:00, 16:00, 20:00 UTC)
+    - cron: '0 */4 * * *'
   workflow_dispatch: {} # Allows manual triggering from the GitHub Actions tab
 
 concurrency:
